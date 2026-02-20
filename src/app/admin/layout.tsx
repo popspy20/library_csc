@@ -8,6 +8,7 @@ import {
   NewspaperIcon, 
   BookOpenIcon, 
   CogIcon,
+  PhotoIcon,
   Bars3Icon,
   XMarkIcon
 } from '@heroicons/react/24/outline'
@@ -16,6 +17,7 @@ const navigation = [
   { name: 'Dashboard', href: '/admin', icon: HomeIcon },
   { name: 'จัดการข่าว', href: '/admin/news', icon: NewspaperIcon },
   { name: 'จัดการหนังสือ', href: '/admin/books', icon: BookOpenIcon },
+  { name: 'จัดการสไลด์โชว์', href: '/admin/slideshow', icon: PhotoIcon },
   { name: 'ตั้งค่า', href: '/admin/settings', icon: CogIcon },
 ]
 

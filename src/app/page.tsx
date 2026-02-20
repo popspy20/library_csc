@@ -1,11 +1,6 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { Navigation, Pagination, Autoplay } from 'swiper/modules'
-import 'swiper/css'
-import 'swiper/css/navigation'
-import 'swiper/css/pagination'
 import { 
   MagnifyingGlassIcon, 
   ClockIcon, 
@@ -18,6 +13,10 @@ import {
   MapPinIcon,
   GlobeAltIcon
 } from '@heroicons/react/24/outline'
+import Slideshow from '@/components/Slideshow'
+import QuickAccess from '@/components/QuickAccess'
+import SearchAndStatus from '@/components/SearchAndStatus'
+import Footer from '@/components/Footer'
 
 interface News {
   id: number
@@ -33,9 +32,22 @@ interface Setting {
   value: string
 }
 
+interface Slide {
+  id: number
+  title: string
+  image_url: string
+  link_url: string | null
+  open_new_tab: boolean
+  sort_order: number
+  is_active: boolean
+  created_at: string
+  updated_at: string
+}
+
 export default function HomePage() {
   const [news, setNews] = useState<News[]>([])
   const [settings, setSettings] = useState<Setting[]>([])
+  const [slides, setSlides] = useState<Slide[]>([])
   const [isOpen, setIsOpen] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
   const [loading, setLoading] = useState(true)
@@ -43,18 +55,21 @@ export default function HomePage() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [newsRes, settingsRes] = await Promise.all([
+        const [newsRes, settingsRes, slidesRes] = await Promise.all([
           fetch('/api/news'),
-          fetch('/api/settings')
+          fetch('/api/settings'),
+          fetch('/api/slides')
         ])
 
-        const [newsData, settingsData] = await Promise.all([
+        const [newsData, settingsData, slidesData] = await Promise.all([
           newsRes.json(),
-          settingsRes.json()
+          settingsRes.json(),
+          slidesRes.json()
         ])
 
         setNews(Array.isArray(newsData) ? newsData.slice(0, 6) : [])
         setSettings(Array.isArray(settingsData) ? settingsData : [])
+        setSlides(Array.isArray(slidesData) ? slidesData.filter(s => s.is_active) : [])
       } catch (error) {
         console.error('Failed to fetch data:', error)
       } finally {
@@ -159,115 +174,20 @@ export default function HomePage() {
 
       {/* Main Content */}
       <main>
-        {/* News Slideshow */}
-        <section className="bg-gradient-to-r from-blue-600 to-purple-600 py-12">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              {news.length > 0 ? (
-                <Swiper
-                  modules={[Navigation, Pagination, Autoplay]}
-                  spaceBetween={30}
-                  slidesPerView={1}
-                  navigation
-                  pagination={{ clickable: true }}
-                  autoplay={{ delay: 5000, disableOnInteraction: false }}
-                  loop={true}
-                  className="rounded-xl overflow-hidden"
-                >
-                  {news.map((item) => (
-                    <SwiperSlide key={item.id}>
-                      <div className="relative h-96 bg-white rounded-xl overflow-hidden">
-                        {item.image_url && (
-                          <img
-                            src={item.image_url}
-                            alt={item.title}
-                            className="w-full h-full object-cover"
-                          />
-                        )}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
-                          <div className="p-6 text-white">
-                            <h3 className="text-2xl font-bold mb-2">{item.title}</h3>
-                            <p className="text-sm opacity-90 line-clamp-2">{item.content}</p>
-                          </div>
-                        </div>
-                      </div>
-                    </SwiperSlide>
-                  ))}
-                </Swiper>
-              ) : (
-                <div className="h-96 bg-white rounded-xl flex items-center justify-center">
-                  <p className="text-gray-500">ไม่มีข่าวประชาสัมพันธ์</p>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
+        {/* Slideshow */}
+        <Slideshow slides={slides} />
 
         {/* Search and Status */}
-        <section className="py-8 bg-white">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <div className="grid md:grid-cols-2 gap-8">
-                {/* Search Box */}
-                <div className="bg-gray-50 rounded-lg p-6">
-                  <h2 className="text-lg font-semibold text-gray-900 mb-4">ค้นหาข้อมูล</h2>
-                  <div className="relative">
-                    <input
-                      type="text"
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}
-                      placeholder="ค้นหาหนังสือ, ข่าวสาร, หรือบริการ..."
-                      className="w-full px-4 py-3 pl-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    />
-                    <MagnifyingGlassIcon className="absolute left-3 top-3.5 h-5 w-5 text-gray-400" />
-                  </div>
-                </div>
-
-                {/* Library Status */}
-                <div className="bg-gray-50 rounded-lg p-6">
-                  <h2 className="text-lg font-semibold text-gray-900 mb-4">สถานะการเปิด-ปิด</h2>
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-sm text-gray-600">เวลาทำการ: {openTime}</p>
-                      <p className="text-sm text-gray-600">เวลาปัจจุบัน: {currentTime}</p>
-                    </div>
-                    <div className={`px-4 py-2 rounded-full text-sm font-medium ${
-                      isLibraryOpen() 
-                        ? 'bg-green-100 text-green-800' 
-                        : 'bg-red-100 text-red-800'
-                    }`}>
-                      {isLibraryOpen() ? '🟢 เปิด' : '🔴 ปิด'}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <SearchAndStatus 
+          searchTerm={searchTerm}
+          setSearchTerm={setSearchTerm}
+          openTime={openTime}
+          currentTime={currentTime}
+          isOpen={isLibraryOpen()}
+        />
 
         {/* Quick Access */}
-        <section className="py-12 bg-gray-50">
-          <div className="container mx-auto px-4">
-            <div className="max-w-6xl mx-auto">
-              <h2 className="text-2xl font-bold text-center text-gray-900 mb-8">เข้าถึงอย่างรวด</h2>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-                {quickAccessItems.map((item, index) => {
-                  const Icon = item.icon
-                  return (
-                    <a
-                      key={index}
-                      href="#"
-                      className={`${item.color} hover:opacity-90 transition-all duration-200 transform hover:scale-105 rounded-xl p-6 text-white text-center shadow-lg`}
-                    >
-                      <Icon className="h-8 w-8 mx-auto mb-3" />
-                      <p className="text-sm font-medium">{item.label}</p>
-                    </a>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
+        <QuickAccess items={quickAccessItems} />
 
         {/* News and Facebook Feeds */}
         <section id="news" className="py-12 bg-white">
@@ -333,69 +253,7 @@ export default function HomePage() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white">
-        <div className="container mx-auto px-4 py-12">
-          <div className="grid md:grid-cols-4 gap-8">
-            {/* Location */}
-            <div>
-              <h3 className="text-lg font-semibold mb-4">ที่อยู่</h3>
-              <div className="flex items-start space-x-2">
-                <MapPinIcon className="h-5 w-5 mt-1 flex-shrink-0" />
-                <p className="text-sm">
-                  123 ถนนเส้นม<br />
-                  แขวงเวียง 10330<br />
-                  ประเทศไทย
-                </p>
-              </div>
-            </div>
-
-            {/* Contact */}
-            <div>
-              <h3 className="text-lg font-semibold mb-4">ติดต่อ</h3>
-              <div className="space-y-3">
-                <div className="flex items-center space-x-2">
-                  <PhoneIcon className="h-5 w-5 flex-shrink-0" />
-                  <p className="text-sm">02-123-4567</p>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <EnvelopeIcon className="h-5 w-5 flex-shrink-0" />
-                  <p className="text-sm">info@library.ac.th</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Opening Hours */}
-            <div>
-              <h3 className="text-lg font-semibold mb-4">เวลาทำการ</h3>
-              <p className="text-sm">
-                จันทร์ - ศุกร์: {openTime}<br />
-                หยุดวัน: ปิด
-              </p>
-            </div>
-
-            {/* Related Links */}
-            <div>
-              <h3 className="text-lg font-semibold mb-4">เว็บไซต์ที่เกี่ยวข้อง</h3>
-              <div className="space-y-2">
-                <a href="https://www.moe.go.th" className="text-sm hover:text-blue-400 transition-colors">
-                  <GlobeAltIcon className="inline h-4 w-4 mr-1" />
-                  กระทรวการศึกษาการ
-                </a>
-                <a href="https://www.go.th" className="text-sm hover:text-blue-400 transition-colors">
-                  <GlobeAltIcon className="inline h-4 w-4 mr-1" />
-                  องค์การส่งเสริมราชการ
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="border-t border-gray-800 mt-8 pt-8 text-center">
-            <p className="text-sm text-gray-400">
-              © 2024 ห้องสมุดอิเทศบัญ. สงวนลิขสิทธิ์สิทธิ์
-            </p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }
