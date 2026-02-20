@@ -15,8 +15,9 @@ import {
 } from '@heroicons/react/24/outline'
 import Slideshow from '@/components/Slideshow'
 import QuickAccess from '@/components/QuickAccess'
-import SearchAndStatus from '@/components/SearchAndStatus'
 import Footer from '@/components/Footer'
+import HeroSection from '@/components/HeroSection'
+import StatusBox from '@/components/StatusBox'
 
 interface News {
   id: number
@@ -186,17 +187,33 @@ export default function HomePage() {
 
       {/* Main Content */}
       <main>
-        {/* Slideshow */}
-        <Slideshow slides={slides} background={background} />
-
-        {/* Search and Status */}
-        <SearchAndStatus 
+        {/* Hero Section with Background and Search */}
+        <HeroSection 
           searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}
-          openTime={openTime}
-          currentTime={currentTime}
-          isOpen={isLibraryOpen()}
+          background={background}
         />
+
+        {/* Slideshow and Status - Unified Container */}
+        <div className="container mx-auto px-4">
+          <div className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
+            <div className="grid lg:grid-cols-12 gap-0">
+              {/* Slideshow - 10 columns */}
+              <div className="lg:col-span-10 p-6">
+                <Slideshow slides={slides} />
+              </div>
+              
+              {/* Status Box - 2 columns */}
+              <div className="lg:col-span-2 bg-gray-50 p-6 border-l border-gray-200">
+                <StatusBox 
+                  openTime={openTime}
+                  currentTime={currentTime}
+                  isOpen={isLibraryOpen()}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
 
         {/* Quick Access */}
         <QuickAccess items={quickAccessItems} />

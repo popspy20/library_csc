@@ -39,33 +39,22 @@ export default function Slideshow({ slides, background }: SlideshowProps) {
   }
 
   return (
-    <div 
-      className="py-12 relative"
-      style={{
-        backgroundColor: background?.type === 'color' ? background.value : 'transparent',
-        backgroundImage: background?.type === 'image' ? `url(${background.value})` : 'none',
-        backgroundSize: background?.type === 'image' ? 'cover' : 'auto',
-        backgroundPosition: background?.type === 'image' ? 'center' : 'auto',
-        backgroundRepeat: background?.type === 'image' ? 'no-repeat' : 'auto',
-        minHeight: '400px'
-      }}
-    >
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          {slides.length > 0 ? (
-            <Swiper
-              modules={[Navigation, Pagination, Autoplay]}
-              spaceBetween={30}
-              slidesPerView={1}
-              navigation
-              pagination={{ clickable: true }}
-              autoplay={{ delay: 5000, disableOnInteraction: false }}
-              loop={true}
-              className="rounded-xl overflow-hidden"
-              style={{
-                backgroundColor: 'transparent'
-              }}
-            >
+    <div className="relative">
+      <div className="max-w-4xl mx-auto">
+        {slides.length > 0 ? (
+          <Swiper
+            modules={[Navigation, Pagination, Autoplay]}
+            spaceBetween={30}
+            slidesPerView={1}
+            navigation
+            pagination={{ clickable: true }}
+            autoplay={{ delay: 5000, disableOnInteraction: false }}
+            loop={true}
+            className="rounded-xl overflow-hidden"
+            style={{
+              backgroundColor: 'transparent'
+            }}
+          >
               {slides.map((slide) => (
                 <SwiperSlide key={slide.id}>
                   <div 
@@ -96,11 +85,10 @@ export default function Slideshow({ slides, background }: SlideshowProps) {
               ))}
             </Swiper>
           ) : (
-            <div className="h-96 bg-transparent rounded-xl flex items-center justify-center">
+            <div className="h-96 bg-gray-50 rounded-xl flex items-center justify-center">
               <p className="text-gray-500">ไม่มีสไลด์โชว์</p>
             </div>
           )}
-        </div>
       </div>
     </div>
   )
