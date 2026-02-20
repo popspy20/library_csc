@@ -10,7 +10,10 @@ import {
   CogIcon,
   PhotoIcon,
   Bars3Icon,
-  XMarkIcon
+  XMarkIcon,
+  CalendarIcon, 
+  UserGroupIcon, 
+  SwatchIcon
 } from '@heroicons/react/24/outline'
 
 const navigation = [
@@ -18,6 +21,7 @@ const navigation = [
   { name: 'จัดการข่าว', href: '/admin/news', icon: NewspaperIcon },
   { name: 'จัดการหนังสือ', href: '/admin/books', icon: BookOpenIcon },
   { name: 'จัดการสไลด์โชว์', href: '/admin/slideshow', icon: PhotoIcon },
+  { name: 'จัดการพื้นหลัง', href: '/admin/background', icon: SwatchIcon },
   { name: 'ตั้งค่า', href: '/admin/settings', icon: CogIcon },
 ]
 

@@ -44,10 +44,19 @@ interface Slide {
   updated_at: string
 }
 
+interface BackgroundSettings {
+  type: 'image' | 'color'
+  value: string
+}
+
 export default function HomePage() {
   const [news, setNews] = useState<News[]>([])
   const [settings, setSettings] = useState<Setting[]>([])
   const [slides, setSlides] = useState<Slide[]>([])
+  const [background, setBackground] = useState<BackgroundSettings>({
+    type: 'color',
+    value: '#ffffff'
+  })
   const [isOpen, setIsOpen] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
   const [loading, setLoading] = useState(true)
@@ -55,23 +64,26 @@ export default function HomePage() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [newsRes, settingsRes, slidesRes] = await Promise.all([
+        const [newsRes, settingsRes, slidesRes, backgroundRes] = await Promise.all([
           fetch('/api/news'),
           fetch('/api/settings'),
-          fetch('/api/slides')
+          fetch('/api/slides'),
+          fetch('/api/settings/background')
         ])
 
-        const [newsData, settingsData, slidesData] = await Promise.all([
+        const [newsData, settingsData, slidesData, backgroundData] = await Promise.all([
           newsRes.json(),
           settingsRes.json(),
-          slidesRes.json()
+          slidesRes.json(),
+          backgroundRes.json()
         ])
 
         setNews(Array.isArray(newsData) ? newsData.slice(0, 6) : [])
         setSettings(Array.isArray(settingsData) ? settingsData : [])
         setSlides(Array.isArray(slidesData) ? slidesData.filter(s => s.is_active) : [])
+        setBackground(backgroundData)
       } catch (error) {
-        console.error('Failed to fetch data:', error)
+        console.error('Error fetching data:', error)
       } finally {
         setLoading(false)
       }
@@ -175,7 +187,7 @@ export default function HomePage() {
       {/* Main Content */}
       <main>
         {/* Slideshow */}
-        <Slideshow slides={slides} />
+        <Slideshow slides={slides} background={background} />
 
         {/* Search and Status */}
         <SearchAndStatus 

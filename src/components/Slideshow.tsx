@@ -21,9 +21,13 @@ interface Slide {
 
 interface SlideshowProps {
   slides: Slide[]
+  background?: {
+    type: 'image' | 'color'
+    value: string
+  }
 }
 
-export default function Slideshow({ slides }: SlideshowProps) {
+export default function Slideshow({ slides, background }: SlideshowProps) {
   const handleSlideClick = (slide: Slide) => {
     if (slide.link_url) {
       if (slide.open_new_tab) {
@@ -35,7 +39,17 @@ export default function Slideshow({ slides }: SlideshowProps) {
   }
 
   return (
-    <div className="bg-gradient-to-r from-blue-600 to-purple-600 py-12">
+    <div 
+      className="py-12 relative"
+      style={{
+        backgroundColor: background?.type === 'color' ? background.value : 'transparent',
+        backgroundImage: background?.type === 'image' ? `url(${background.value})` : 'none',
+        backgroundSize: background?.type === 'image' ? 'cover' : 'auto',
+        backgroundPosition: background?.type === 'image' ? 'center' : 'auto',
+        backgroundRepeat: background?.type === 'image' ? 'no-repeat' : 'auto',
+        minHeight: '400px'
+      }}
+    >
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           {slides.length > 0 ? (
@@ -48,11 +62,14 @@ export default function Slideshow({ slides }: SlideshowProps) {
               autoplay={{ delay: 5000, disableOnInteraction: false }}
               loop={true}
               className="rounded-xl overflow-hidden"
+              style={{
+                backgroundColor: 'transparent'
+              }}
             >
               {slides.map((slide) => (
                 <SwiperSlide key={slide.id}>
                   <div 
-                    className="relative h-96 bg-white rounded-xl overflow-hidden cursor-pointer"
+                    className="relative h-96 bg-transparent rounded-xl overflow-hidden cursor-pointer"
                     onClick={() => handleSlideClick(slide)}
                   >
                     <img
@@ -79,7 +96,7 @@ export default function Slideshow({ slides }: SlideshowProps) {
               ))}
             </Swiper>
           ) : (
-            <div className="h-96 bg-white rounded-xl flex items-center justify-center">
+            <div className="h-96 bg-transparent rounded-xl flex items-center justify-center">
               <p className="text-gray-500">ไม่มีสไลด์โชว์</p>
             </div>
           )}

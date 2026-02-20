@@ -1,0 +1,127 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Main gradient background -->
+    <linearGradient id="mainBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f0fdf4;stop-opacity:1" />
+      <stop offset="30%" style="stop-color:#dcfce7;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#bbf7d0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#86efac;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Book shelf pattern -->
+    <pattern id="bookshelf" x="0" y="0" width="200" height="150" patternUnits="userSpaceOnUse">
+      <!-- Shelf -->
+      <rect x="0" y="130" width="200" height="8" fill="#92400e" opacity="0.2"/>
+      <rect x="0" y="128" width="200" height="2" fill="#78350f" opacity="0.3"/>
+      
+      <!-- Books on shelf -->
+      <rect x="10" y="80" width="12" height="50" fill="#166534" opacity="0.4" rx="1"/>
+      <rect x="24" y="75" width="10" height="55" fill="#15803d" opacity="0.4" rx="1"/>
+      <rect x="36" y="85" width="14" height="45" fill="#166534" opacity="0.4" rx="1"/>
+      <rect x="52" y="70" width="8" height="60" fill="#15803d" opacity="0.4" rx="1"/>
+      <rect x="62" y="80" width="12" height="50" fill="#166534" opacity="0.4" rx="1"/>
+      <rect x="76" y="75" width="10" height="55" fill="#15803d" opacity="0.4" rx="1"/>
+      <rect x="88" y="85" width="14" height="45" fill="#166534" opacity="0.4" rx="1"/>
+      <rect x="104" y="70" width="8" height="60" fill="#15803d" opacity="0.4" rx="1"/>
+      <rect x="114" y="80" width="12" height="50" fill="#166534" opacity="0.4" rx="1"/>
+      <rect x="128" y="75" width="10" height="55" fill="#15803d" opacity="0.4" rx="1"/>
+      <rect x="140" y="85" width="14" height="45" fill="#166534" opacity="0.4" rx="1"/>
+      <rect x="156" y="70" width="8" height="60" fill="#15803d" opacity="0.4" rx="1"/>
+      <rect x="166" y="80" width="12" height="50" fill="#166534" opacity="0.4" rx="1"/>
+      <rect x="180" y="75" width="10" height="55" fill="#15803d" opacity="0.4" rx="1"/>
+    </pattern>
+    
+    <!-- Tree pattern for nature feel -->
+    <pattern id="trees" x="0" y="0" width="300" height="200" patternUnits="userSpaceOnUse">
+      <circle cx="50" cy="50" r="30" fill="#22c55e" opacity="0.1"/>
+      <circle cx="250" cy="150" r="25" fill="#16a34a" opacity="0.1"/>
+      <circle cx="150" cy="100" r="35" fill="#22c55e" opacity="0.08"/>
+    </pattern>
+    
+    <!-- Text pattern -->
+    <pattern id="text" x="0" y="0" width="150" height="100" patternUnits="userSpaceOnUse">
+      <rect x="10" y="10" width="60" height="2" fill="#16a34a" opacity="0.1"/>
+      <rect x="10" y="15" width="50" height="2" fill="#16a34a" opacity="0.1"/>
+      <rect x="10" y="20" width="55" height="2" fill="#16a34a" opacity="0.1"/>
+      <rect x="80" y="10" width="60" height="2" fill="#16a34a" opacity="0.1"/>
+      <rect x="80" y="15" width="50" height="2" fill="#16a34a" opacity="0.1"/>
+      <rect x="80" y="20" width="55" height="2" fill="#16a34a" opacity="0.1"/>
+      <rect x="10" y="35" width="60" height="2" fill="#16a34a" opacity="0.1"/>
+      <rect x="10" y="40" width="50" height="2" fill="#16a34a" opacity="0.1"/>
+      <rect x="10" y="45" width="55" height="2" fill="#16a34a" opacity="0.1"/>
+      <rect x="80" y="35" width="60" height="2" fill="#16a34a" opacity="0.1"/>
+      <rect x="80" y="40" width="50" height="2" fill="#16a34a" opacity="0.1"/>
+      <rect x="80" y="45" width="55" height="2" fill="#16a34a" opacity="0.1"/>
+      <rect x="10" y="60" width="60" height="2" fill="#16a34a" opacity="0.1"/>
+      <rect x="10" y="65" width="50" height="2" fill="#16a34a" opacity="0.1"/>
+      <rect x="10" y="70" width="55" height="2" fill="#16a34a" opacity="0.1"/>
+      <rect x="80" y="60" width="60" height="2" fill="#16a34a" opacity="0.1"/>
+      <rect x="80" y="65" width="50" height="2" fill="#16a34a" opacity="0.1"/>
+      <rect x="80" y="70" width="55" height="2" fill="#16a34a" opacity="0.1"/>
+    </pattern>
+  </defs>
+  
+  <!-- Main background -->
+  <rect width="1920" height="1080" fill="url(#mainBg)"/>
+  
+  <!-- Tree pattern overlay -->
+  <rect width="1920" height="1080" fill="url(#trees)"/>
+  
+  <!-- Bookshelf pattern overlay -->
+  <rect width="1920" height="1080" fill="url(#bookshelf)"/>
+  
+  <!-- Text pattern overlay -->
+  <rect width="1920" height="1080" fill="url(#text)"/>
+  
+  <!-- Large decorative circles -->
+  <g opacity="0.05">
+    <circle cx="200" cy="200" r="180" fill="#16a34a"/>
+    <circle cx="1720" cy="880" r="220" fill="#22c55e"/>
+    <circle cx="1600" cy="300" r="150" fill="#16a34a"/>
+    <circle cx="300" cy="900" r="200" fill="#22c55e"/>
+    <circle cx="960" cy="540" r="300" fill="#15803d"/>
+  </g>
+  
+  <!-- Grid lines for structure -->
+  <g stroke="#16a34a" stroke-width="0.5" opacity="0.08">
+    <line x1="0" y1="360" x2="1920" y2="360"/>
+    <line x1="0" y1="720" x2="1920" y2="720"/>
+    <line x1="480" y1="0" x2="480" y2="1080"/>
+    <line x1="960" y1="0" x2="960" y2="1080"/>
+    <line x1="1440" y1="0" x2="1440" y2="1080"/>
+  </g>
+  
+  <!-- Library elements -->
+  <g opacity="0.06">
+    <!-- Large book stack -->
+    <rect x="100" y="450" width="100" height="120" fill="#166534" rx="3"/>
+    <rect x="110" y="460" width="80" height="100" fill="#f0fdf4" rx="2"/>
+    <line x1="120" y1="480" x2="180" y2="480" stroke="#16a34a" stroke-width="2"/>
+    <line x1="120" y1="500" x2="180" y2="500" stroke="#16a34a" stroke-width="2"/>
+    <line x1="120" y1="520" x2="180" y2="520" stroke="#16a34a" stroke-width="2"/>
+    
+    <!-- Reading desk -->
+    <rect x="1600" y="350" width="150" height="80" fill="#92400e" rx="2"/>
+    <rect x="1610" y="360" width="130" height="60" fill="#f0fdf4" rx="1"/>
+    
+    <!-- Lamp -->
+    <ellipse cx="1675" cy="350" rx="30" ry="6" fill="#166534"/>
+    <rect x="1673" y="280" width="4" height="70" fill="#166534"/>
+    <path d="M1645 280 L1705 280 L1690 240 L1660 240 Z" fill="#166534"/>
+    
+    <!-- Book stack on right -->
+    <rect x="1700" y="800" width="80" height="100" fill="#166534" rx="2"/>
+    <rect x="1708" y="808" width="64" height="84" fill="#f0fdf4" rx="1"/>
+  </g>
+  
+  <!-- Floating book icons -->
+  <g opacity="0.04">
+    <rect x="400" y="200" width="40" height="50" fill="#15803d" rx="2" transform="rotate(15 420 225)"/>
+    <rect x="1400" y="600" width="35" height="45" fill="#16a34a" rx="2" transform="rotate(-20 1417 622)"/>
+    <rect x="800" y="150" width="30" height="40" fill="#15803d" rx="2" transform="rotate(10 815 170)"/>
+    <rect x="600" y="800" width="45" height="55" fill="#16a34a" rx="2" transform="rotate(-15 622 827)"/>
+  </g>
+  
+  <!-- Subtle noise texture -->
+  <rect width="1920" height="1080" fill="url(#text)" opacity="0.03"/>
+</svg>
